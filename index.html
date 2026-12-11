@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>直播代號</title>
-<meta name="claude:search" content="直播 +1 代號複製工具。點一下品項，就把該款各顏色、各尺碼的直播編號和留言範例整段複製到剪貼簿，可切換完整或精簡文字，也能用品名、顏色、編號搜尋。灰底白卡片的內部小工具，類似代號對照表、關鍵字速查卡。">
+<meta name="claude:search" content="直播 +1 代號複製工具。點一下品項，就把該款各顏色、各尺碼的直播編號和留言範例整段複製到剪貼簿，可切換說明或對照表兩種文字，也能用品名、顏色、編號搜尋。灰底白卡片的內部小工具，類似代號對照表、關鍵字速查卡。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -115,8 +115,8 @@ button{font:inherit; color:inherit; cursor:pointer}
     <span class="pill" id="count"></span>
     <span class="grow"></span>
     <div class="seg" id="seg" role="group" aria-label="文字格式">
-      <button type="button" data-mode="full" aria-pressed="true">完整</button>
-      <button type="button" data-mode="short" aria-pressed="false">精簡</button>
+      <button type="button" data-mode="guide" aria-pressed="true">說明</button>
+      <button type="button" data-mode="table" aria-pressed="false">對照表</button>
     </div>
     <label class="search">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -160,69 +160,62 @@ button{font:inherit; color:inherit; cursor:pointer}
     var s = color.v.map(function (v) { return v[0]; });
     return s.length > 1 ? s[0] + '到' + s[s.length - 1] : s[0];
   }
-  // 範例用哪一個：第一個顏色，有 38 用 38，沒有就用第一個尺碼
-  function sample(item) {
-    var c = item.colors[0];
-    var v = c.v[0];
-    for (var i = 0; i < c.v.length; i++) if (c.v[i][0] === '38') v = c.v[i];
-    return { color: c.name, size: v[0], kw: v[1] };
-  }
   function title(item) { return '【' + item.code + '】' + item.name; }
 
-  function fullText(item) {
+  // 同一個尺碼在每個顏色各舉一例，客人一眼看出規則
+  function sampleSize(item) {
+    var sizes = item.colors[0].v.map(function (v) { return v[0]; });
+    return sizes.indexOf('38') !== -1 ? '38' : sizes[0];
+  }
+  function kwOf(color, size) {
+    for (var i = 0; i < color.v.length; i++) if (color.v[i][0] === size) return color.v[i][1];
+    return color.v[0][1];
+  }
+
+  // 對照表：每個顏色、每個尺碼各一行，客人照右邊打
+  function tableText(item) {
     var L = [title(item), ''];
-    var s = sample(item);
     if (hasSize(item)) {
-      var regular = true;
+      L.push('找到顏色和尺碼 照右邊留言');
       item.colors.forEach(function (c) {
+        L.push('');
         L.push(c.name);
-        if (prefixOf(c) !== null) {
-          L.push(c.v.map(function (v) { return v[1]; }).join(' '));
-        } else {
-          regular = false;
-          c.v.forEach(function (v) { L.push(v[0] + '號 ' + v[1]); });
-        }
+        c.v.forEach(function (v) { L.push(v[0] + '號 → ' + v[1] + QTY); });
       });
-      L.push('');
-      if (regular) L.push('編號最後兩碼是尺碼');
-      L.push('下單留言 編號' + QTY);
-      L.push('例：' + s.color + s.size + '號 ' + s.kw + QTY);
     } else {
-      item.colors.forEach(function (c) { L.push(c.name + ' ' + c.v[0][1]); });
-      L.push('');
-      L.push('下單留言 編號' + QTY);
-      L.push('例：' + s.color + ' ' + s.kw + QTY);
+      L.push('想要哪個顏色 照右邊留言');
+      item.colors.forEach(function (c) { L.push(c.name + ' → ' + c.v[0][1] + QTY); });
     }
     return L.join('\n');
   }
 
-  function shortText(item) {
-    var L = [title(item)];
-    var s = sample(item);
-    if (hasSize(item)) {
-      var ranges = item.colors.map(sizeRange);
-      var same = ranges.every(function (r) { return r === ranges[0]; });
-      var parts = item.colors.map(function (c, i) {
-        var pre = prefixOf(c);
-        if (pre === null) return c.name + ' ' + c.v.map(function (v) { return v[0] + '號' + v[1]; }).join('　');
-        return c.name + ' ' + pre + '接尺碼' + (same ? '' : '（' + ranges[i] + '）');
-      });
-      var allRegular = item.colors.every(function (c) { return prefixOf(c) !== null; });
-      L.push(parts.join('　') + (same && allRegular ? '（' + ranges[0] + '）' : ''));
-      L.push('例：' + s.color + s.size + '號留言 ' + s.kw + QTY);
-    } else {
-      L.push(item.colors.map(function (c) { return c.name + c.v[0][1]; }).join('　'));
-      L.push('例：' + s.color + '留言 ' + s.kw + QTY);
-    }
+  // 說明：規則一句話，加上同一個尺碼的實例
+  function guideText(item) {
+    if (!hasSize(item)) return tableText(item);
+    var regular = item.colors.every(function (c) { return prefixOf(c) !== null; });
+    if (!regular) return tableText(item);
+    var L = [title(item), ''];
+    item.colors.forEach(function (c) {
+      L.push(c.name + ' 留言 ' + prefixOf(c) + '接尺碼 再打' + QTY);
+    });
+    var size = sampleSize(item);
+    L.push('');
+    L.push('穿' + size + '號的話');
+    item.colors.forEach(function (c) { L.push(c.name + ' → ' + kwOf(c, size) + QTY); });
+    L.push('');
+    var ranges = item.colors.map(sizeRange);
+    var same = ranges.every(function (r) { return r === ranges[0]; });
+    if (same) L.push('尺碼' + ranges[0]);
+    else item.colors.forEach(function (c, i) { L.push(c.name + '尺碼' + ranges[i]); });
     return L.join('\n');
   }
 
-  function textOf(item) { return mode === 'short' ? shortText(item) : fullText(item); }
+  function textOf(item) { return mode === 'table' ? tableText(item) : guideText(item); }
 
   /* ---------- 狀態 ---------- */
 
-  var mode = 'full';
-  try { if (localStorage.getItem('vvlive_mode') === 'short') mode = 'short'; } catch (e) {}
+  var mode = 'guide';
+  try { if (localStorage.getItem('vvlive_fmt') === 'table') mode = 'table'; } catch (e) {}
   var current = null;
   var query = '';
 
@@ -405,7 +398,7 @@ button{font:inherit; color:inherit; cursor:pointer}
 
   function setMode(m) {
     mode = m;
-    try { localStorage.setItem('vvlive_mode', m); } catch (e) {}
+    try { localStorage.setItem('vvlive_fmt', m); } catch (e) {}
     var bs = $seg.querySelectorAll('button');
     for (var i = 0; i < bs.length; i++) bs[i].setAttribute('aria-pressed', String(bs[i].dataset.mode === m));
     renderPanel();
@@ -426,7 +419,7 @@ button{font:inherit; color:inherit; cursor:pointer}
   renderGrid();
 
   // 給自動測試用
-  window.__vvlive = { fullText: fullText, shortText: shortText, items: ITEMS };
+  window.__vvlive = { tableText: tableText, guideText: guideText, items: ITEMS };
 })();
 </script>
 </body>
