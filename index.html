@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>直播代號</title>
+<meta name="claude:search" content="直播 +1 代號複製工具。點一下品項，就把該款各顏色、各尺碼的直播編號和留言範例整段複製到剪貼簿，可切換完整或精簡文字，也能用品名、顏色、編號搜尋。灰底白卡片的內部小工具，類似代號對照表、關鍵字速查卡。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F5F7; --card:#FFFFFF; --ink:#1F2430; --sub:#6B7280; --line:#E3E6EB;
+  --chip:#EEF0F3; --ok:#1E7B4F; --okbg:#E6F4EC;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;
+  font-size:12.5px; line-height:1.55; -webkit-font-smoothing:antialiased;
+}
+button{font:inherit; color:inherit; cursor:pointer}
+.wrap{max-width:1320px; margin:0 auto; padding:18px 20px 80px}
+.top{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px}
+.top h1{font-size:17px; font-weight:700; margin:0; letter-spacing:.02em}
+.pill{background:var(--card); border:1px solid var(--line); border-radius:999px; padding:3px 11px; color:var(--sub); font-size:12px}
+.grow{flex:1}
+.seg{display:inline-flex; background:#E7E9ED; border-radius:9px; padding:3px}
+.seg button{border:0; background:transparent; padding:5px 16px; border-radius:7px; color:var(--sub); font-weight:500}
+.seg button[aria-pressed="true"]{background:var(--ink); color:#fff}
+.search{position:relative; width:260px; max-width:100%}
+.search svg{position:absolute; left:11px; top:50%; transform:translateY(-50%); color:var(--sub)}
+.search input{
+  width:100%; height:34px; border:1px solid var(--line); border-radius:9px; background:var(--card);
+  padding:0 12px 0 34px; font:inherit; color:var(--ink); outline:none;
+}
+.search input:focus{border-color:var(--ink)}
+.main{display:grid; grid-template-columns:minmax(0,1fr) 372px; gap:16px; align-items:start}
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(232px,1fr)); gap:10px}
+.item{
+  text-align:left; background:var(--card); border:1px solid var(--line); border-radius:12px;
+  padding:12px; display:flex; flex-direction:column; gap:9px; min-height:132px;
+  transition:border-color .12s, box-shadow .12s;
+}
+.item:hover{border-color:#B9BEC8}
+.item:active{transform:translateY(1px)}
+.item.on{border-color:var(--ink); box-shadow:0 0 0 1px var(--ink) inset}
+.head{display:flex; gap:10px; align-items:flex-start}
+.badge{
+  flex:none; width:44px; height:44px; border-radius:10px; background:var(--ink); color:#fff;
+  display:flex; align-items:center; justify-content:center;
+}
+.badge span{
+  display:block; font-size:21px; font-weight:700; line-height:1; letter-spacing:0;
+  text-box:trim-both cap alphabetic;
+}
+.badge.two span{font-size:17px}
+.name{font-size:13px; font-weight:500; line-height:1.45; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+.chips{display:flex; flex-wrap:wrap; gap:5px}
+.chip{background:var(--chip); border-radius:999px; padding:2px 9px; font-size:11.5px; white-space:nowrap}
+.chip b{font-weight:700; margin-left:4px; letter-spacing:.02em}
+.foot{margin-top:auto; display:flex; align-items:center; justify-content:space-between; color:var(--sub); font-size:11.5px}
+.act{display:inline-flex; align-items:center; gap:5px; font-weight:500; color:var(--ink)}
+.item.done .act{color:var(--ok)}
+.empty{grid-column:1/-1; text-align:center; color:var(--sub); padding:40px 0}
+
+.panel{position:sticky; top:14px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; max-height:calc(100vh - 28px); overflow:auto}
+.panel .none{color:var(--sub); text-align:center; padding:46px 0}
+.ph{display:flex; gap:10px; align-items:center; margin-bottom:12px}
+.ph .name{font-size:14px; font-weight:700; -webkit-line-clamp:3}
+.pre{
+  margin:0; background:var(--bg); border-radius:10px; padding:12px; white-space:pre-wrap; word-break:break-word;
+  font:inherit; font-size:12.5px; line-height:1.65;
+}
+.btn{
+  width:100%; height:38px; margin-top:10px; border:0; border-radius:9px; background:var(--ink); color:#fff;
+  font-weight:500; display:inline-flex; align-items:center; justify-content:center; gap:7px;
+}
+.btn.done{background:var(--ok)}
+.sec{margin-top:16px; padding-top:14px; border-top:1px solid var(--line)}
+.sec h3{margin:0 0 8px; font-size:12px; font-weight:700; color:var(--sub)}
+.crow{display:flex; gap:8px; align-items:flex-start; margin-bottom:8px}
+.crow .cn{flex:none; width:38px; padding-top:5px; font-weight:500}
+.kws{display:flex; flex-wrap:wrap; gap:5px}
+.kw{border:1px solid var(--line); background:var(--card); border-radius:8px; padding:4px 8px; font-size:12px; line-height:1.3; text-align:center; min-width:52px}
+.kw small{display:block; color:var(--sub); font-size:10.5px}
+.kw b{font-weight:700; letter-spacing:.02em}
+.kw:hover{border-color:var(--ink)}
+.kw.done{background:var(--okbg); border-color:var(--ok); color:var(--ok)}
+.kw.done small{color:var(--ok)}
+
+.toast{
+  position:fixed; left:50%; bottom:26px; transform:translate(-50%,20px); opacity:0; pointer-events:none;
+  background:var(--ink); color:#fff; border-radius:999px; padding:9px 18px; font-size:13px; font-weight:500;
+  display:inline-flex; align-items:center; gap:8px; transition:opacity .15s, transform .15s; z-index:10; max-width:90vw; white-space:nowrap;
+}
+.toast.show{opacity:1; transform:translate(-50%,0)}
+.toast.err{background:#B42318}
+
+@media (max-width:900px){
+  .main{grid-template-columns:1fr}
+  .panel{position:static; order:-1; max-height:none}
+  .panel.blank{display:none}
+  .search{width:100%}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(158px,1fr))}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>直播代號</h1>
+    <span class="pill" id="count"></span>
+    <span class="grow"></span>
+    <div class="seg" id="seg" role="group" aria-label="文字格式">
+      <button type="button" data-mode="full" aria-pressed="true">完整</button>
+      <button type="button" data-mode="short" aria-pressed="false">精簡</button>
+    </div>
+    <label class="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="搜尋品名、顏色、編號" autocomplete="off" spellcheck="false">
+    </label>
+  </div>
+  <div class="main">
+    <div class="grid" id="grid"></div>
+    <aside class="panel blank" id="panel"><div class="none">點品項就會複製整段文字</div></aside>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var ITEMS = [{"code":"A","name":"單條綁帶皺皺寬筒長靴","colors":[{"name":"黑色","v":[["36","A236"],["37","A237"],["38","A238"],["39","A239"],["40","A240"],["41","A241"],["42","A242"]]},{"name":"咖色","v":[["36","A136"],["37","A137"],["38","A138"],["39","A139"],["40","A140"],["41","A141"],["42","A142"]]}]},{"code":"B","name":"特別有個性別緻調節扣皺皺寬筒長靴","colors":[{"name":"黑色","v":[["36","B236"],["37","B237"],["38","B238"],["39","B239"],["40","B240"],["41","B241"],["42","B242"]]},{"name":"咖色","v":[["36","B136"],["37","B137"],["38","B138"],["39","B139"],["40","B140"],["41","B141"],["42","B142"]]}]},{"code":"C","name":"溫柔麂皮肉肉腳也可以低跟短靴","colors":[{"name":"黑色","v":[["36","C136"],["37","C137"],["38","C138"],["39","C139"],["40","C140"],["41","C141"],["42","C142"]]},{"name":"棕色","v":[["36","C236"],["37","C237"],["38","C238"],["39","C239"],["40","C240"],["41","C241"],["42","C242"]]}]},{"code":"D","name":"一定不能錯過秋冬最hito帥氣寬筒堆堆短靴","colors":[{"name":"黑色","v":[["36","D236"],["37","D237"],["38","D238"],["39","D239"],["40","D240"],["41","D241"],["42","D242"]]},{"name":"咖色","v":[["36","D136"],["37","D137"],["38","D138"],["39","D139"],["40","D140"],["41","D141"],["42","D142"]]}]},{"code":"E","name":"美腿必備堆堆綁帶寬筒尖頭跟靴","colors":[{"name":"黑色","v":[["36","E136"],["37","E137"],["38","E138"],["39","E139"],["40","E140"],["41","E141"],["42","E142"]]},{"name":"灰色","v":[["36","E236"],["37","E237"],["38","E238"],["39","E239"],["40","E240"],["41","E241"],["42","E242"]]}]},{"code":"F","name":"漂亮小巫女V字修飾拉長腿尖頭短靴","colors":[{"name":"黑色","v":[["36","F236"],["37","F237"],["38","F238"],["39","F239"],["40","F240"],["41","F241"],["42","F242"]]},{"name":"咖色","v":[["36","F136"],["37","F137"],["38","F138"],["39","F139"],["40","F140"],["41","F141"],["42","F142"]]}]},{"code":"G","name":"歐膩是我韓系方圓頭低跟皮革短靴(有拉鍊)","colors":[{"name":"黑色","v":[["36","G36"],["37","G37"],["38","G38"],["39","G39"],["40","G40"],["41","G41"],["42","G42"]]}]},{"code":"H","name":"腿真的會太細三段式綁帶直筒低跟長靴","colors":[{"name":"黑色","v":[["36","H236"],["37","H237"],["38","H238"],["39","H239"],["40","H240"],["41","H241"],["42","H242"]]},{"name":"咖色","v":[["36","H136"],["37","H137"],["38","H138"],["39","H139"],["40","H140"],["41","H141"],["42","H142"]]}]},{"code":"I","name":"連冷風都想借穿棉感長袖襯衫","colors":[{"name":"黑色","v":[["F","I04"]]},{"name":"灰色","v":[["F","I03"]]},{"name":"粉色","v":[["F","I02"]]},{"name":"紫色","v":[["F","I01"]]}]},{"code":"J","name":"說好只穿一下條紋毛毛外套","colors":[{"name":"咖色","v":[["F","J02"]]},{"name":"酒紅","v":[["F","J01"]]}]},{"code":"K","name":"遲到也要配色的翻領條紋長袖上衣","colors":[{"name":"灰色","v":[["F","K03"]]},{"name":"咖色","v":[["F","K02"]]},{"name":"藍色","v":[["F","K01"]]}]},{"code":"L","name":"姊妹一起穿親膚條紋短版翻領上衣","colors":[{"name":"藍色","v":[["F","L02"]]},{"name":"粉色","v":[["F","L01"]]}]},{"code":"M","name":"燕麥拿鐵來一杯針織連帽背心","colors":[{"name":"黑色","v":[["F","M03"]]},{"name":"淺灰","v":[["F","M02"]]},{"name":"杏色","v":[["F","M01"]]}]},{"code":"N","name":"寒流來襲窩在沙發格紋流蘇披肩","colors":[{"name":"淺灰","v":[["F","N02"]]},{"name":"咖色","v":[["F","N01"]]}]},{"code":"O","name":"冷風我不怕麂皮感立領背心","colors":[{"name":"咖色","v":[["F","O02"]]},{"name":"棕色","v":[["F","O01"]]}]},{"code":"P","name":"看楓葉一片片掉落格紋立領背心","colors":[{"name":"棕色","v":[["F","P01"]]}]},{"code":"Q","name":"出門不用帶包包大口袋立領外套","colors":[{"name":"黑色","v":[["F","Q04"]]},{"name":"淺灰","v":[["F","Q03"]]},{"name":"深灰","v":[["F","Q02"]]},{"name":"軍綠","v":[["F","Q01"]]}]},{"code":"R","name":"穿去山上喝熱可可的毛絨立領外套","colors":[{"name":"深灰","v":[["F","R03"]]},{"name":"軍綠","v":[["F","R02"]]},{"name":"粉色","v":[["F","R01"]]}]},{"code":"S","name":"誤闖彩色點點世界毛絨圓頂背心","colors":[{"name":"咖色","v":[["F","S02"]]},{"name":"紅色","v":[["F","S01"]]}]},{"code":"U","name":"個性金屬釦環設計方頭低跟鞋","colors":[{"name":"黑色","v":[["37","U37"],["38","U38"],["39","U39"],["40","U40"],["41","U41"],["42","U42"]]}]},{"code":"V","name":"溫柔氣質蝴蝶結圓頭平底鞋","colors":[{"name":"黑色","v":[["37","V37"],["38","V38"],["39","V39"],["40","V40"],["41","V41"],["42","V42"]]}]},{"code":"W","name":"俐落感釦飾設計尖頭穆勒鞋","colors":[{"name":"黑色","v":[["37","W137"],["38","W138"],["39","W139"],["40","W140"],["41","W141"],["42","W142"]]},{"name":"咖色","v":[["37","W237"],["38","W238"],["39","W239"],["40","W240"],["41","W241"],["42","W242"]]}]},{"code":"X","name":"慵懶極簡休閒穆勒平底鞋","colors":[{"name":"黑色","v":[["37","X37"],["38","X38"],["39","X39"],["40","X40"],["41","X41"],["42","X42"]]}]},{"code":"Y","name":"溫柔氣質繫帶設計圓頭瑪莉珍鞋","colors":[{"name":"黑色","v":[["37","Y37"],["38","Y38"],["39","Y39"],["40","Y40"],["41","Y41"],["42","Y42"]]}]},{"code":"Z","name":"小珠珠可愛綁帶圓頭平底鞋","colors":[{"name":"黑色","v":[["37","Z137"],["38","Z138"],["39","Z139"],["40","Z140"],["41","Z141"],["42","Z142"]]},{"name":"黃色","v":[["37","Z337"],["38","Z338"],["39","Z339"],["40","Z340"],["41","Z341"],["42","Z342"]]}]},{"code":"A0","name":"韓系寬帶麂皮蝴蝶結瑪莉珍鞋","colors":[{"name":"黑色","v":[["38","A038"],["39","A037"],["40","A036"],["41","A035"],["42","A034"]]}]},{"code":"B0","name":"復古絨面金屬波點平底鞋","colors":[{"name":"黑色","v":[["38","B038"],["39","B039"],["40","B040"],["41","B041"],["42","B042"]]}]}];
+  var QTY = '+1';
+
+  var ICON_COPY = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
+  var ICON_OK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+  /* ---------- 文字產生 ---------- */
+
+  function hasSize(item) {
+    return item.colors.some(function (c) { return c.v.some(function (v) { return v[0] !== 'F'; }); });
+  }
+  // 這個顏色的編號是不是「前綴 + 尺碼」；是就回傳前綴，不是回傳 null
+  function prefixOf(color) {
+    var first = color.v[0];
+    if (first[0] === 'F') return null;
+    if (first[1].slice(-first[0].length) !== first[0]) return null;
+    var pre = first[1].slice(0, first[1].length - first[0].length);
+    for (var i = 0; i < color.v.length; i++) {
+      if (color.v[i][1] !== pre + color.v[i][0]) return null;
+    }
+    return pre;
+  }
+  function sizeRange(color) {
+    var s = color.v.map(function (v) { return v[0]; });
+    return s.length > 1 ? s[0] + '到' + s[s.length - 1] : s[0];
+  }
+  // 範例用哪一個：第一個顏色，有 38 用 38，沒有就用第一個尺碼
+  function sample(item) {
+    var c = item.colors[0];
+    var v = c.v[0];
+    for (var i = 0; i < c.v.length; i++) if (c.v[i][0] === '38') v = c.v[i];
+    return { color: c.name, size: v[0], kw: v[1] };
+  }
+  function title(item) { return '【' + item.code + '】' + item.name; }
+
+  function fullText(item) {
+    var L = [title(item), ''];
+    var s = sample(item);
+    if (hasSize(item)) {
+      var regular = true;
+      item.colors.forEach(function (c) {
+        L.push(c.name);
+        if (prefixOf(c) !== null) {
+          L.push(c.v.map(function (v) { return v[1]; }).join(' '));
+        } else {
+          regular = false;
+          c.v.forEach(function (v) { L.push(v[0] + '號 ' + v[1]); });
+        }
+      });
+      L.push('');
+      if (regular) L.push('編號最後兩碼是尺碼');
+      L.push('下單留言 編號' + QTY);
+      L.push('例：' + s.color + s.size + '號 ' + s.kw + QTY);
+    } else {
+      item.colors.forEach(function (c) { L.push(c.name + ' ' + c.v[0][1]); });
+      L.push('');
+      L.push('下單留言 編號' + QTY);
+      L.push('例：' + s.color + ' ' + s.kw + QTY);
+    }
+    return L.join('\n');
+  }
+
+  function shortText(item) {
+    var L = [title(item)];
+    var s = sample(item);
+    if (hasSize(item)) {
+      var ranges = item.colors.map(sizeRange);
+      var same = ranges.every(function (r) { return r === ranges[0]; });
+      var parts = item.colors.map(function (c, i) {
+        var pre = prefixOf(c);
+        if (pre === null) return c.name + ' ' + c.v.map(function (v) { return v[0] + '號' + v[1]; }).join('　');
+        return c.name + ' ' + pre + '接尺碼' + (same ? '' : '（' + ranges[i] + '）');
+      });
+      var allRegular = item.colors.every(function (c) { return prefixOf(c) !== null; });
+      L.push(parts.join('　') + (same && allRegular ? '（' + ranges[0] + '）' : ''));
+      L.push('例：' + s.color + s.size + '號留言 ' + s.kw + QTY);
+    } else {
+      L.push(item.colors.map(function (c) { return c.name + c.v[0][1]; }).join('　'));
+      L.push('例：' + s.color + '留言 ' + s.kw + QTY);
+    }
+    return L.join('\n');
+  }
+
+  function textOf(item) { return mode === 'short' ? shortText(item) : fullText(item); }
+
+  /* ---------- 狀態 ---------- */
+
+  var mode = 'full';
+  try { if (localStorage.getItem('vvlive_mode') === 'short') mode = 'short'; } catch (e) {}
+  var current = null;
+  var query = '';
+
+  var $grid = document.getElementById('grid');
+  var $panel = document.getElementById('panel');
+  var $toast = document.getElementById('toast');
+  var $q = document.getElementById('q');
+  var $seg = document.getElementById('seg');
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function badge(code) {
+    var b = el('div', 'badge' + (code.length > 1 ? ' two' : ''));
+    b.appendChild(el('span', '', code));
+    return b;
+  }
+
+  /* ---------- 複製 ---------- */
+
+  function copy(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).catch(function () { return legacyCopy(text); });
+    }
+    return legacyCopy(text);
+  }
+  function legacyCopy(text) {
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      ok ? resolve() : reject(new Error('copy failed'));
+    });
+  }
+
+  var toastTimer = null;
+  function toast(msg, isErr) {
+    $toast.innerHTML = isErr ? '' : ICON_OK;
+    $toast.appendChild(document.createTextNode(msg));
+    $toast.className = 'toast show' + (isErr ? ' err' : '');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { $toast.className = 'toast' + (isErr ? ' err' : ''); }, 1600);
+  }
+  function flash(node, ms) {
+    node.classList.add('done');
+    setTimeout(function () { node.classList.remove('done'); }, ms || 1400);
+  }
+
+  function copyItem(item, card) {
+    current = item;
+    markCurrent();
+    renderPanel();
+    copy(textOf(item)).then(function () {
+      toast('已複製 ' + item.code + ' 全文');
+      if (card) {
+        var act = card.querySelector('.act');
+        act.innerHTML = ICON_OK + '<span>已複製</span>';
+        flash(card);
+        setTimeout(function () { act.innerHTML = ICON_COPY + '<span>複製</span>'; }, 1400);
+      }
+    }, function () { toast('複製失敗，請從右側手動選取', true); });
+  }
+
+  /* ---------- 畫面 ---------- */
+
+  function matches(item, q) {
+    if (!q) return true;
+    var hay = (item.code + ' ' + item.name + ' ' + item.colors.map(function (c) {
+      return c.name + ' ' + c.v.map(function (v) { return v[1]; }).join(' ');
+    }).join(' ')).toLowerCase();
+    return q.toLowerCase().split(/\s+/).every(function (w) { return hay.indexOf(w) !== -1; });
+  }
+
+  function renderGrid() {
+    $grid.textContent = '';
+    var shown = 0;
+    ITEMS.forEach(function (item) {
+      if (!matches(item, query)) return;
+      shown++;
+      var card = el('button', 'item' + (current === item ? ' on' : ''));
+      card.type = 'button';
+      card.dataset.code = item.code;
+
+      var head = el('div', 'head');
+      head.appendChild(badge(item.code));
+      head.appendChild(el('div', 'name', item.name));
+      card.appendChild(head);
+
+      var chips = el('div', 'chips');
+      item.colors.forEach(function (c) {
+        var chip = el('span', 'chip', c.name);
+        var pre = prefixOf(c);
+        chip.appendChild(el('b', '', hasSize(item) ? (pre !== null ? pre : item.code) : c.v[0][1]));
+        chips.appendChild(chip);
+      });
+      card.appendChild(chips);
+
+      var foot = el('div', 'foot');
+      foot.appendChild(el('span', '', hasSize(item) ? '尺碼 ' + sizeRange(item.colors[0]).replace('到', '-') : 'F'));
+      var act = el('span', 'act');
+      act.innerHTML = ICON_COPY + '<span>複製</span>';
+      foot.appendChild(act);
+      card.appendChild(foot);
+
+      card.addEventListener('click', function () { copyItem(item, card); });
+      $grid.appendChild(card);
+    });
+    if (!shown) $grid.appendChild(el('div', 'empty', '找不到符合的品項'));
+  }
+
+  function markCurrent() {
+    var cards = $grid.querySelectorAll('.item');
+    for (var i = 0; i < cards.length; i++) {
+      cards[i].classList.toggle('on', !!current && cards[i].dataset.code === current.code);
+    }
+  }
+
+  function renderPanel() {
+    $panel.textContent = '';
+    if (!current) {
+      $panel.className = 'panel blank';
+      $panel.appendChild(el('div', 'none', '點品項就會複製整段文字'));
+      return;
+    }
+    $panel.className = 'panel';
+    var item = current;
+
+    var ph = el('div', 'ph');
+    ph.appendChild(badge(item.code));
+    ph.appendChild(el('div', 'name', item.name));
+    $panel.appendChild(ph);
+
+    $panel.appendChild(el('pre', 'pre', textOf(item)));
+
+    var btn = el('button', 'btn');
+    btn.type = 'button';
+    btn.innerHTML = ICON_COPY + '<span>複製全文</span>';
+    btn.addEventListener('click', function () {
+      copy(textOf(item)).then(function () {
+        toast('已複製 ' + item.code + ' 全文');
+        btn.innerHTML = ICON_OK + '<span>已複製</span>';
+        flash(btn);
+        setTimeout(function () { btn.innerHTML = ICON_COPY + '<span>複製全文</span>'; }, 1400);
+      }, function () { toast('複製失敗，請手動選取上方文字', true); });
+    });
+    $panel.appendChild(btn);
+
+    var sec = el('div', 'sec');
+    sec.appendChild(el('h3', '', '單一編號（複製成 編號' + QTY + '）'));
+    item.colors.forEach(function (c) {
+      var row = el('div', 'crow');
+      row.appendChild(el('div', 'cn', c.name));
+      var kws = el('div', 'kws');
+      c.v.forEach(function (v) {
+        var k = el('button', 'kw');
+        k.type = 'button';
+        k.appendChild(el('small', '', v[0] === 'F' ? 'F' : v[0] + '號'));
+        k.appendChild(el('b', '', v[1]));
+        k.addEventListener('click', function () {
+          copy(v[1] + QTY).then(function () { toast('已複製 ' + v[1] + QTY); flash(k); },
+            function () { toast('複製失敗', true); });
+        });
+        kws.appendChild(k);
+      });
+      row.appendChild(kws);
+      sec.appendChild(row);
+    });
+    $panel.appendChild(sec);
+  }
+
+  function setMode(m) {
+    mode = m;
+    try { localStorage.setItem('vvlive_mode', m); } catch (e) {}
+    var bs = $seg.querySelectorAll('button');
+    for (var i = 0; i < bs.length; i++) bs[i].setAttribute('aria-pressed', String(bs[i].dataset.mode === m));
+    renderPanel();
+  }
+
+  $seg.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (b) setMode(b.dataset.mode);
+  });
+  // 搜尋框本身不重畫，只重畫下面的品項格，打字不會掉焦點
+  $q.addEventListener('input', function () { query = $q.value.trim(); renderGrid(); });
+
+  var total = 0;
+  ITEMS.forEach(function (it) { it.colors.forEach(function (c) { total += c.v.length; }); });
+  document.getElementById('count').textContent = ITEMS.length + ' 款　' + total + ' 個編號';
+
+  setMode(mode);
+  renderGrid();
+
+  // 給自動測試用
+  window.__vvlive = { fullText: fullText, shortText: shortText, items: ITEMS };
+})();
+</script>
+</body>
+</html>
