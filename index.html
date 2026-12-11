@@ -189,24 +189,31 @@ button{font:inherit; color:inherit; cursor:pointer}
     return L.join('\n');
   }
 
-  // 說明：規則一句話，加上同一個尺碼的實例
+  // 說明：標題帶尺碼範圍，每色一行規則，最後一行同尺碼實例
+  function dash(range) { return range.replace('到', '-'); }
   function guideText(item) {
-    if (!hasSize(item)) return tableText(item);
-    var regular = item.colors.every(function (c) { return prefixOf(c) !== null; });
-    if (!regular) return tableText(item);
-    var L = [title(item), ''];
-    item.colors.forEach(function (c) {
-      L.push(c.name + ' 留言 ' + prefixOf(c) + '接尺碼 再打' + QTY);
-    });
-    var size = sampleSize(item);
-    L.push('');
-    L.push('穿' + size + '號的話');
-    item.colors.forEach(function (c) { L.push(c.name + ' → ' + kwOf(c, size) + QTY); });
-    L.push('');
+    if (!hasSize(item)) {
+      return [title(item)].concat(item.colors.map(function (c) {
+        return c.name + ' 留言 ' + c.v[0][1] + QTY;
+      })).join('\n');
+    }
     var ranges = item.colors.map(sizeRange);
     var same = ranges.every(function (r) { return r === ranges[0]; });
-    if (same) L.push('尺碼' + ranges[0]);
-    else item.colors.forEach(function (c, i) { L.push(c.name + '尺碼' + ranges[i]); });
+    var L = [title(item) + (same ? '(尺碼' + dash(ranges[0]) + ')' : '')];
+    var regular = item.colors.every(function (c) { return prefixOf(c) !== null; });
+    if (!regular) {
+      item.colors.forEach(function (c) {
+        c.v.forEach(function (v) { L.push(c.name + ' ' + v[0] + '號 留言 ' + v[1] + QTY); });
+      });
+      return L.join('\n');
+    }
+    item.colors.forEach(function (c, i) {
+      L.push(c.name + ' 留言 ' + prefixOf(c) + ' 接尺碼 再打' + QTY + (same ? '' : ' (尺碼' + dash(ranges[i]) + ')'));
+    });
+    var size = sampleSize(item);
+    L.push('例如：' + size + '號　' + item.colors.map(function (c) {
+      return c.name + ' → ' + kwOf(c, size) + QTY;
+    }).join(' / '));
     return L.join('\n');
   }
 
