@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>直播代號</title>
-<meta name="claude:search" content="直播 +1 代號複製工具。點一下品項，就把該款各顏色、各尺碼的直播編號和留言範例整段複製到剪貼簿，可切換說明或對照表兩種文字，再按一下可複製該款尺寸表，也能用品名、顏色、編號搜尋。灰底白卡片的內部小工具，類似代號對照表、關鍵字速查卡。">
+<meta name="claude:search" content="直播 +1 代號複製工具。點一下品項，就把該款各顏色、各尺碼的直播編號和留言範例整段複製到剪貼簿，可切換說明或對照表兩種文字，再按一下可複製該款尺寸表，也能用品名、顏色、編號搜尋。卡片上有商品圖。灰底白卡片的內部小工具，類似代號對照表、關鍵字速查卡。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -38,15 +38,20 @@ button{font:inherit; color:inherit; cursor:pointer}
 }
 .search input:focus{border-color:var(--ink)}
 .main{display:grid; grid-template-columns:minmax(0,1fr) 372px; gap:16px; align-items:start}
-.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(232px,1fr)); gap:10px}
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:10px}
 .item{
   text-align:left; background:var(--card); border:1px solid var(--line); border-radius:12px;
-  padding:12px; display:flex; flex-direction:column; gap:9px; min-height:132px;
+  padding:12px; display:grid; grid-template-columns:78px minmax(0,1fr); gap:12px; min-height:124px;
   transition:border-color .12s, box-shadow .12s;
 }
 .item:hover{border-color:#B9BEC8}
 .item:active{transform:translateY(1px)}
 .item.on{border-color:var(--ink); box-shadow:0 0 0 1px var(--ink) inset}
+.thumb{width:78px; height:100px; border-radius:8px; object-fit:cover; background:var(--chip); display:block}
+.item.noimg{grid-template-columns:minmax(0,1fr)}
+.item.noimg .thumb{display:none}
+.pics:empty{display:none}
+.body{display:flex; flex-direction:column; gap:9px; min-width:0}
 .head{display:flex; gap:10px; align-items:flex-start}
 .badge{
   flex:none; width:44px; height:44px; border-radius:10px; background:var(--ink); color:#fff;
@@ -57,6 +62,9 @@ button{font:inherit; color:inherit; cursor:pointer}
   text-box:trim-both cap alphabetic;
 }
 .badge.two span{font-size:17px}
+.item .badge{width:34px; height:34px; border-radius:8px}
+.item .badge span{font-size:17px}
+.item .badge.two span{font-size:13.5px}
 .name{font-size:13px; font-weight:500; line-height:1.45; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
 .chips{display:flex; flex-wrap:wrap; gap:5px}
 .chip{background:var(--chip); border-radius:999px; padding:2px 9px; font-size:11.5px; white-space:nowrap}
@@ -70,6 +78,9 @@ button{font:inherit; color:inherit; cursor:pointer}
 .panel .none{color:var(--sub); text-align:center; padding:46px 0}
 .ph{display:flex; gap:10px; align-items:center; margin-bottom:12px}
 .ph .name{font-size:14px; font-weight:700; -webkit-line-clamp:3}
+.pics{display:flex; gap:8px; margin-bottom:12px}
+.pic{flex:1 1 0; min-width:0; max-width:170px; text-decoration:none; color:var(--sub); font-size:11.5px; text-align:center}
+.pic img{width:100%; aspect-ratio:400/512; object-fit:cover; border-radius:8px; background:var(--chip); display:block; margin-bottom:4px}
 .pre{
   margin:0; background:var(--bg); border-radius:10px; padding:12px; white-space:pre-wrap; word-break:break-word;
   font:inherit; font-size:12.5px; line-height:1.65;
@@ -106,7 +117,7 @@ button{font:inherit; color:inherit; cursor:pointer}
   .panel{position:static; order:-1; max-height:none}
   .panel.blank{display:none}
   .search{width:100%}
-  .grid{grid-template-columns:repeat(auto-fill,minmax(158px,1fr))}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
 }
 </style>
 </head>
@@ -136,7 +147,7 @@ button{font:inherit; color:inherit; cursor:pointer}
 (function () {
   'use strict';
 
-  var ITEMS = [{"code":"A","name":"單條綁帶皺皺寬筒長靴","colors":[{"name":"黑色","v":[["36","A236"],["37","A237"],["38","A238"],["39","A239"],["40","A240"],["41","A241"],["42","A242"]]},{"name":"咖色","v":[["36","A136"],["37","A137"],["38","A138"],["39","A139"],["40","A140"],["41","A141"],["42","A142"]]}],"sz":{"m":[["筒高","40"],["跟高","4"]],"g":[["36","20"],["37","20.5"],["38","21"],["39","21.5"],["40","22"],["41","22.5"],["42","23"]],"md":["Model VV 154cm/92kg 穿39 舒適","Model 亮亮 163cm/85kg 穿40 舒適","Model 邢芹 168cm/49kg 穿38 舒適"]}},{"code":"B","name":"特別有個性別緻調節扣皺皺寬筒長靴","colors":[{"name":"黑色","v":[["36","B236"],["37","B237"],["38","B238"],["39","B239"],["40","B240"],["41","B241"],["42","B242"]]},{"name":"咖色","v":[["36","B136"],["37","B137"],["38","B138"],["39","B139"],["40","B140"],["41","B141"],["42","B142"]]}],"sz":{"m":[["筒高","42"],["跟高","4"]],"g":[["36","21"],["37","21.5"],["38","22"],["39","22.5"],["40","23"],["41","23.5"],["42","24"]],"md":["Model VV 154cm/92kg 穿39 舒適","Model 亮亮 163cm/85kg 穿40 舒適","Model 邢芹 168cm/49kg 穿38 舒適"]}},{"code":"C","name":"溫柔麂皮肉肉腳也可以低跟短靴","colors":[{"name":"黑色","v":[["36","C136"],["37","C137"],["38","C138"],["39","C139"],["40","C140"],["41","C141"],["42","C142"]]},{"name":"棕色","v":[["36","C236"],["37","C237"],["38","C238"],["39","C239"],["40","C240"],["41","C241"],["42","C242"]]}],"sz":{"m":[["筒高","22.5"],["跟高","3"]],"g":[["36","16.5"],["37","17"],["38","17.5"],["39","18"],["40","18.5"],["41","19"],["42","19.5"]],"md":["Model VV 154cm/92kg 穿39 舒適","Model 亮亮 163cm/85kg 穿40 舒適","Model 邢芹 168cm/49kg 穿38 舒適"]}},{"code":"D","name":"一定不能錯過秋冬最hito帥氣寬筒堆堆短靴","colors":[{"name":"黑色","v":[["36","D236"],["37","D237"],["38","D238"],["39","D239"],["40","D240"],["41","D241"],["42","D242"]]},{"name":"咖色","v":[["36","D136"],["37","D137"],["38","D138"],["39","D139"],["40","D140"],["41","D141"],["42","D142"]]}],"sz":{"m":[["筒高","24.5"],["跟高","4"]],"g":[["36","15.5"],["37","16"],["38","16.5"],["39","17"],["40","17.5"],["41","18"],["42","18.5"]],"md":["Model VV 154cm/92kg 穿39 舒適","Model 亮亮 163cm/85kg 穿40 舒適","Model 邢芹 168cm/49kg 穿38 舒適"]}},{"code":"E","name":"美腿必備堆堆綁帶寬筒尖頭跟靴","colors":[{"name":"黑色","v":[["36","E136"],["37","E137"],["38","E138"],["39","E139"],["40","E140"],["41","E141"],["42","E142"]]},{"name":"灰色","v":[["36","E236"],["37","E237"],["38","E238"],["39","E239"],["40","E240"],["41","E241"],["42","E242"]]}],"sz":{"m":[["筒高","47"],["跟高","5"]],"g":[["36","23"],["37","23.5"],["38","24"],["39","24.5"],["40","25"],["41","25.5"],["42","26"]],"md":["Model VV 154cm/92kg 穿39 舒適","Model 亮亮 163cm/85kg 穿40 舒適","Model 邢芹 168cm/49kg 穿38 舒適"]}},{"code":"F","name":"漂亮小巫女V字修飾拉長腿尖頭短靴","colors":[{"name":"黑色","v":[["36","F236"],["37","F237"],["38","F238"],["39","F239"],["40","F240"],["41","F241"],["42","F242"]]},{"name":"咖色","v":[["36","F136"],["37","F137"],["38","F138"],["39","F139"],["40","F140"],["41","F141"],["42","F142"]]}],"sz":{"m":[["筒高","23.5"],["跟高","1"]],"g":[["36","15"],["37","15.5"],["38","16"],["39","16.5"],["40","17"],["41","17.5"],["42","18"]],"md":["Model VV 154cm/92kg 穿39 舒適","Model 亮亮 163cm/85kg 穿40 舒適","Model 邢芹 168cm/49kg 穿38 舒適"]}},{"code":"G","name":"歐膩是我韓系方圓頭低跟皮革短靴(有拉鍊)","colors":[{"name":"黑色","v":[["36","G36"],["37","G37"],["38","G38"],["39","G39"],["40","G40"],["41","G41"],["42","G42"]]}],"sz":{"m":[["筒高","21"],["跟高","4.5"]],"g":[["36","13.5"],["37","14"],["38","14.5"],["39","15"],["40","15.5"],["41","16"],["42","16.5"]],"md":["Model VV 154cm/92kg 穿39 舒適","Model 亮亮 163cm/85kg 穿40 舒適","Model 邢芹 168cm/49kg 穿38 舒適"]}},{"code":"H","name":"腿真的會太細三段式綁帶直筒低跟長靴","colors":[{"name":"黑色","v":[["36","H236"],["37","H237"],["38","H238"],["39","H239"],["40","H240"],["41","H241"],["42","H242"]]},{"name":"咖色","v":[["36","H136"],["37","H137"],["38","H138"],["39","H139"],["40","H140"],["41","H141"],["42","H142"]]}],"sz":{"m":[["筒高","40.5"],["跟高","4"]],"g":[["36","20.5"],["37","21"],["38","21.5"],["39","22"],["40","22.5"],["41","23"],["42","23.5"]],"md":["Model VV 154cm/92kg 穿39 舒適","Model 亮亮 163cm/85kg 穿40 舒適","Model 邢芹 168cm/49kg 穿38 舒適"]}},{"code":"I","name":"連冷風都想借穿棉感長袖襯衫","colors":[{"name":"黑色","v":[["F","I04"]]},{"name":"灰色","v":[["F","I03"]]},{"name":"粉色","v":[["F","I02"]]},{"name":"紫色","v":[["F","I01"]]}],"sz":{"m":[["肩寬","68"],["胸寬","82"],["下擺寬","78"],["袖寬","27"],["袖長","48"],["袖口寬","15"],["全長","77"]],"g":[],"md":["Model VV 154cm/92kg 舒適","Model 亮亮 163cm/85kg 舒適","Model 邢芹 168cm/49kg 寬鬆"]}},{"code":"J","name":"說好只穿一下條紋毛毛外套","colors":[{"name":"咖色","v":[["F","J02"]]},{"name":"酒紅","v":[["F","J01"]]}],"sz":{"m":[["肩寬","67"],["胸寬","70-87"],["下擺寬","55-80"],["袖寬","23"],["袖長","44"],["袖口寬","8-16"],["全長","68"]],"g":[],"md":["Model VV 154cm/92kg 舒適","Model 亮亮 163cm/85kg 舒適","Model 邢芹 168cm/49kg 舒適"]}},{"code":"K","name":"遲到也要配色的翻領條紋長袖上衣","colors":[{"name":"灰色","v":[["F","K03"]]},{"name":"咖色","v":[["F","K02"]]},{"name":"藍色","v":[["F","K01"]]}],"sz":{"m":[["肩寬","69"],["胸寬","65-78"],["下擺寬","55-85"],["袖寬","24"],["袖長","43"],["袖口寬","12-20"],["全長","64"]],"g":[],"md":["Model VV 154cm/92kg 舒適","Model 亮亮 163cm/85kg 舒適","Model 邢芹 168cm/49kg 舒適"]}},{"code":"L","name":"姊妹一起穿親膚條紋短版翻領上衣","colors":[{"name":"藍色","v":[["F","L02"]]},{"name":"粉色","v":[["F","L01"]]}],"sz":{"m":[["肩寬","55"],["胸寬","52-65"],["下擺寬","40-75"],["袖寬","21"],["袖長","47"],["袖口寬","8-16"],["全長","51"]],"g":[],"md":["Model VV 154cm/92kg 舒適","Model 亮亮 163cm/85kg 舒適","Model 邢芹 168cm/49kg 舒適"]}},{"code":"M","name":"燕麥拿鐵來一杯針織連帽背心","colors":[{"name":"黑色","v":[["F","M03"]]},{"name":"淺灰","v":[["F","M02"]]},{"name":"杏色","v":[["F","M01"]]}],"sz":{"m":[["肩寬","67"],["胸寬","70-83"],["下擺寬","67-80"],["袖寬","24"],["全長(不含連帽)","69"]],"g":[],"md":["Model VV 154cm/92kg 舒適","Model 亮亮 163cm/85kg 舒適","Model 邢芹 168cm/49kg 微鬆"]}},{"code":"N","name":"寒流來襲窩在沙發格紋流蘇披肩","colors":[{"name":"淺灰","v":[["F","N02"]]},{"name":"咖色","v":[["F","N01"]]}],"sz":{"m":[["寬度","54"],["全長","134"]],"g":[],"md":["Model VV 154cm/92kg 舒適","Model 亮亮 163cm/85kg 舒適","Model 邢芹 168cm/49kg 舒適"]}},{"code":"O","name":"冷風我不怕麂皮感立領背心","colors":[{"name":"咖色","v":[["F","O02"]]},{"name":"棕色","v":[["F","O01"]]}],"sz":{"m":[["肩寬","54"],["胸寬","66"],["下擺寬","68"],["袖寬","31"],["全長","70"]],"g":[],"md":["Model VV 154cm/92kg 舒適","Model 亮亮 163cm/85kg 舒適","Model 邢芹 168cm/49kg 微鬆"]}},{"code":"P","name":"看楓葉一片片掉落格紋立領背心","colors":[{"name":"棕色","v":[["F","P01"]]}],"sz":{"m":[["肩寬","52"],["胸寬","80"],["下擺寬","78"],["袖寬","33"],["全長","80"]],"g":[],"md":["Model VV 154cm/92kg 舒適","Model 亮亮 163cm/85kg 舒適","Model 邢芹 168cm/49kg 微鬆"]}},{"code":"Q","name":"出門不用帶包包大口袋立領外套","colors":[{"name":"黑色","v":[["F","Q04"]]},{"name":"淺灰","v":[["F","Q03"]]},{"name":"深灰","v":[["F","Q02"]]},{"name":"軍綠","v":[["F","Q01"]]}],"sz":{"m":[["肩寬","74"],["胸寬","78"],["下擺寬","82"],["袖寬","29"],["袖長","45"],["袖口寬","12"],["全長","84"]],"g":[],"md":["Model VV 154cm/92kg 舒適","Model 亮亮 163cm/85kg 舒適","Model 邢芹 168cm/49kg 寬鬆"]}},{"code":"R","name":"穿去山上喝熱可可的毛絨立領外套","colors":[{"name":"深灰","v":[["F","R03"]]},{"name":"軍綠","v":[["F","R02"]]},{"name":"粉色","v":[["F","R01"]]}],"sz":{"m":[["胸寬","75"],["下擺寬","76"],["袖寬","40"],["袖長","77"],["袖口寬","19"],["全長","81"]],"g":[],"md":["Model VV 154cm/92kg 舒適","Model 亮亮 163cm/85kg 舒適","Model 邢芹 168cm/49kg 寬鬆"]}},{"code":"S","name":"誤闖彩色點點世界毛絨圓頂背心","colors":[{"name":"咖色","v":[["F","S02"]]},{"name":"紅色","v":[["F","S01"]]}],"sz":{"m":[["肩寬","52"],["胸寬","70"],["下擺寬","70"],["袖寬","34"],["全長","72"]],"g":[],"md":["Model VV 154cm/92kg 舒適","Model 亮亮 163cm/85kg 舒適","Model 邢芹 168cm/49kg 寬鬆"]}},{"code":"U","name":"個性金屬釦環設計方頭低跟鞋","colors":[{"name":"黑色","v":[["37","U37"],["38","U38"],["39","U39"],["40","U40"],["41","U41"],["42","U42"]]}],"sz":{"m":[["筒高","6.5"],["跟高","2"]],"g":[],"md":["Model VV 154cm/92kg 穿39 舒適","Model 亮亮 163cm/85kg 穿40 舒適","Model 邢芹 168cm/49kg 穿38 舒適"]}},{"code":"V","name":"溫柔氣質蝴蝶結圓頭平底鞋","colors":[{"name":"黑色","v":[["37","V37"],["38","V38"],["39","V39"],["40","V40"],["41","V41"],["42","V42"]]}],"sz":{"m":[["筒高","7"],["跟高","1"]],"g":[],"md":["Model VV 154cm/92kg 穿39 舒適","Model 亮亮 163cm/85kg 穿40 舒適","Model 邢芹 168cm/49kg 穿38 舒適"]}},{"code":"W","name":"俐落感釦飾設計尖頭穆勒鞋","colors":[{"name":"黑色","v":[["37","W137"],["38","W138"],["39","W139"],["40","W140"],["41","W141"],["42","W142"]]},{"name":"咖色","v":[["37","W237"],["38","W238"],["39","W239"],["40","W240"],["41","W241"],["42","W242"]]}],"sz":{"m":[["跟高","3.5"]],"g":[],"md":["Model VV 154cm/92kg 穿39 舒適","Model 亮亮 163cm/85kg 穿40 舒適","Model 邢芹 168cm/49kg 穿38 舒適"]}},{"code":"X","name":"慵懶極簡休閒穆勒平底鞋","colors":[{"name":"黑色","v":[["37","X37"],["38","X38"],["39","X39"],["40","X40"],["41","X41"],["42","X42"]]}],"sz":{"m":[["跟高","1.5"]],"g":[],"md":["Model VV 154cm/92kg 穿39 舒適","Model 亮亮 163cm/85kg 穿40 舒適","Model 邢芹 168cm/49kg 穿38 舒適"]}},{"code":"Y","name":"溫柔氣質繫帶設計圓頭瑪莉珍鞋","colors":[{"name":"黑色","v":[["37","Y37"],["38","Y38"],["39","Y39"],["40","Y40"],["41","Y41"],["42","Y42"]]}],"sz":{"m":[["筒高","1.5"],["跟高","1"]],"g":[],"md":["Model VV 154cm/92kg 穿39 舒適","Model 亮亮 163cm/85kg 穿40 舒適","Model 邢芹 168cm/49kg 穿38 舒適"]}},{"code":"Z","name":"小珠珠可愛綁帶圓頭平底鞋","colors":[{"name":"黑色","v":[["37","Z137"],["38","Z138"],["39","Z139"],["40","Z140"],["41","Z141"],["42","Z142"]]},{"name":"黃色","v":[["37","Z337"],["38","Z338"],["39","Z339"],["40","Z340"],["41","Z341"],["42","Z342"]]}],"sz":{"m":[["筒高","1.5"],["跟高","1"]],"g":[],"md":["Model VV 154cm/92kg 穿39 舒適","Model 亮亮 163cm/85kg 穿40 舒適","Model 邢芹 168cm/49kg 穿38 舒適"]}},{"code":"A0","name":"韓系寬帶麂皮蝴蝶結瑪莉珍鞋","colors":[{"name":"黑色","v":[["38","A038"],["39","A037"],["40","A036"],["41","A035"],["42","A034"]]}],"sz":{"m":[["筒高","7.5"],["跟高","1"]],"g":[],"md":["Model VV 154cm/92kg 穿39 舒適","Model 亮亮 163cm/85kg 穿40 舒適","Model 邢芹 168cm/49kg 穿38 舒適"]}},{"code":"B0","name":"復古絨面金屬波點平底鞋","colors":[{"name":"黑色","v":[["38","B038"],["39","B039"],["40","B040"],["41","B041"],["42","B042"]]}],"sz":{"m":[["筒高","7.5"],["跟高","1"]],"g":[],"md":["Model VV 154cm/92kg 穿39 舒適","Model 亮亮 163cm/85kg 穿40 舒適","Model 邢芹 168cm/49kg 穿38 舒適"]}}];
+  var ITEMS = [{"code":"A","name":"單條綁帶皺皺寬筒長靴","colors":[{"name":"黑色","v":[["36","A236"],["37","A237"],["38","A238"],["39","A239"],["40","A240"],["41","A241"],["42","A242"]],"i":"6b1a7b41788a671bd6db4b32"},{"name":"咖色","v":[["36","A136"],["37","A137"],["38","A138"],["39","A139"],["40","A140"],["41","A141"],["42","A142"]],"i":"6b1a7b4f4d422eb1de4f47bf"}],"sz":{"m":[["筒高","40"],["跟高","4"]],"g":[["36","20"],["37","20.5"],["38","21"],["39","21.5"],["40","22"],["41","22.5"],["42","23"]],"md":["Model VV 154cm/92kg 穿39 舒適","Model 亮亮 163cm/85kg 穿40 舒適","Model 邢芹 168cm/49kg 穿38 舒適"]}},{"code":"B","name":"特別有個性別緻調節扣皺皺寬筒長靴","colors":[{"name":"黑色","v":[["36","B236"],["37","B237"],["38","B238"],["39","B239"],["40","B240"],["41","B241"],["42","B242"]],"i":"6b1a7980151c1922f2fbc47b"},{"name":"咖色","v":[["36","B136"],["37","B137"],["38","B138"],["39","B139"],["40","B140"],["41","B141"],["42","B142"]],"i":"6b1a794f3b6bece16a9055e4"}],"sz":{"m":[["筒高","42"],["跟高","4"]],"g":[["36","21"],["37","21.5"],["38","22"],["39","22.5"],["40","23"],["41","23.5"],["42","24"]],"md":["Model VV 154cm/92kg 穿39 舒適","Model 亮亮 163cm/85kg 穿40 舒適","Model 邢芹 168cm/49kg 穿38 舒適"]}},{"code":"C","name":"溫柔麂皮肉肉腳也可以低跟短靴","colors":[{"name":"黑色","v":[["36","C136"],["37","C137"],["38","C138"],["39","C139"],["40","C140"],["41","C141"],["42","C142"]],"i":"6b1a7c6d0528b9077e9e4dda"},{"name":"棕色","v":[["36","C236"],["37","C237"],["38","C238"],["39","C239"],["40","C240"],["41","C241"],["42","C242"]],"i":"6b1a7c5606a96a488eca1de5"}],"sz":{"m":[["筒高","22.5"],["跟高","3"]],"g":[["36","16.5"],["37","17"],["38","17.5"],["39","18"],["40","18.5"],["41","19"],["42","19.5"]],"md":["Model VV 154cm/92kg 穿39 舒適","Model 亮亮 163cm/85kg 穿40 舒適","Model 邢芹 168cm/49kg 穿38 舒適"]}},{"code":"D","name":"一定不能錯過秋冬最hito帥氣寬筒堆堆短靴","colors":[{"name":"黑色","v":[["36","D236"],["37","D237"],["38","D238"],["39","D239"],["40","D240"],["41","D241"],["42","D242"]],"i":"6b1a803e58c75de7ad879d8f"},{"name":"咖色","v":[["36","D136"],["37","D137"],["38","D138"],["39","D139"],["40","D140"],["41","D141"],["42","D142"]],"i":"6b1a802d8ef4fd7d1a5b5474"}],"sz":{"m":[["筒高","24.5"],["跟高","4"]],"g":[["36","15.5"],["37","16"],["38","16.5"],["39","17"],["40","17.5"],["41","18"],["42","18.5"]],"md":["Model VV 154cm/92kg 穿39 舒適","Model 亮亮 163cm/85kg 穿40 舒適","Model 邢芹 168cm/49kg 穿38 舒適"]}},{"code":"E","name":"美腿必備堆堆綁帶寬筒尖頭跟靴","colors":[{"name":"黑色","v":[["36","E136"],["37","E137"],["38","E138"],["39","E139"],["40","E140"],["41","E141"],["42","E142"]],"i":"6b1a7872e6d12e03c2cff5e4"},{"name":"灰色","v":[["36","E236"],["37","E237"],["38","E238"],["39","E239"],["40","E240"],["41","E241"],["42","E242"]],"i":"6b1a7860d8b0975ce9420046"}],"sz":{"m":[["筒高","47"],["跟高","5"]],"g":[["36","23"],["37","23.5"],["38","24"],["39","24.5"],["40","25"],["41","25.5"],["42","26"]],"md":["Model VV 154cm/92kg 穿39 舒適","Model 亮亮 163cm/85kg 穿40 舒適","Model 邢芹 168cm/49kg 穿38 舒適"]}},{"code":"F","name":"漂亮小巫女V字修飾拉長腿尖頭短靴","colors":[{"name":"黑色","v":[["36","F236"],["37","F237"],["38","F238"],["39","F239"],["40","F240"],["41","F241"],["42","F242"]],"i":"6b1a7cf7184df94c574d88d4"},{"name":"咖色","v":[["36","F136"],["37","F137"],["38","F138"],["39","F139"],["40","F140"],["41","F141"],["42","F142"]],"i":"6b1a7cdba5591c50cc2ba16e"}],"sz":{"m":[["筒高","23.5"],["跟高","1"]],"g":[["36","15"],["37","15.5"],["38","16"],["39","16.5"],["40","17"],["41","17.5"],["42","18"]],"md":["Model VV 154cm/92kg 穿39 舒適","Model 亮亮 163cm/85kg 穿40 舒適","Model 邢芹 168cm/49kg 穿38 舒適"]}},{"code":"G","name":"歐膩是我韓系方圓頭低跟皮革短靴(有拉鍊)","colors":[{"name":"黑色","v":[["36","G36"],["37","G37"],["38","G38"],["39","G39"],["40","G40"],["41","G41"],["42","G42"]],"i":"6b1a7df8fc063a4a1dd5210b"}],"sz":{"m":[["筒高","21"],["跟高","4.5"]],"g":[["36","13.5"],["37","14"],["38","14.5"],["39","15"],["40","15.5"],["41","16"],["42","16.5"]],"md":["Model VV 154cm/92kg 穿39 舒適","Model 亮亮 163cm/85kg 穿40 舒適","Model 邢芹 168cm/49kg 穿38 舒適"]}},{"code":"H","name":"腿真的會太細三段式綁帶直筒低跟長靴","colors":[{"name":"黑色","v":[["36","H236"],["37","H237"],["38","H238"],["39","H239"],["40","H240"],["41","H241"],["42","H242"]],"i":"6b1a7d2f788a671bd6db4cbf"},{"name":"咖色","v":[["36","H136"],["37","H137"],["38","H138"],["39","H139"],["40","H140"],["41","H141"],["42","H142"]],"i":"6b1a7d17b5124041ef012f88"}],"sz":{"m":[["筒高","40.5"],["跟高","4"]],"g":[["36","20.5"],["37","21"],["38","21.5"],["39","22"],["40","22.5"],["41","23"],["42","23.5"]],"md":["Model VV 154cm/92kg 穿39 舒適","Model 亮亮 163cm/85kg 穿40 舒適","Model 邢芹 168cm/49kg 穿38 舒適"]}},{"code":"I","name":"連冷風都想借穿棉感長袖襯衫","colors":[{"name":"黑色","v":[["F","I04"]],"i":"6b1a7af76bb42476ba9fd971"},{"name":"灰色","v":[["F","I03"]],"i":"6b1a7a9282725f2e72ad1283"},{"name":"粉色","v":[["F","I02"]],"i":"6b1a7a71284369e28d17fedf"},{"name":"紫色","v":[["F","I01"]],"i":"6b1a7a8236fedec9495f4c41"}],"sz":{"m":[["肩寬","68"],["胸寬","82"],["下擺寬","78"],["袖寬","27"],["袖長","48"],["袖口寬","15"],["全長","77"]],"g":[],"md":["Model VV 154cm/92kg 舒適","Model 亮亮 163cm/85kg 舒適","Model 邢芹 168cm/49kg 寬鬆"]}},{"code":"J","name":"說好只穿一下條紋毛毛外套","colors":[{"name":"咖色","v":[["F","J02"]],"i":"6b1a7dd9f43b5a8ffc7ca31c"},{"name":"酒紅","v":[["F","J01"]],"i":"6b1a7dba6119229ae3bac315"}],"sz":{"m":[["肩寬","67"],["胸寬","70-87"],["下擺寬","55-80"],["袖寬","23"],["袖長","44"],["袖口寬","8-16"],["全長","68"]],"g":[],"md":["Model VV 154cm/92kg 舒適","Model 亮亮 163cm/85kg 舒適","Model 邢芹 168cm/49kg 舒適"]}},{"code":"K","name":"遲到也要配色的翻領條紋長袖上衣","colors":[{"name":"灰色","v":[["F","K03"]],"i":"6b1a7ec946294eb79269a38b"},{"name":"咖色","v":[["F","K02"]],"i":"6b1a7ef6f5782b55bf7d6b50"},{"name":"藍色","v":[["F","K01"]],"i":"6b1a7f2c151c19e38efbd986"}],"sz":{"m":[["肩寬","69"],["胸寬","65-78"],["下擺寬","55-85"],["袖寬","24"],["袖長","43"],["袖口寬","12-20"],["全長","64"]],"g":[],"md":["Model VV 154cm/92kg 舒適","Model 亮亮 163cm/85kg 舒適","Model 邢芹 168cm/49kg 舒適"]}},{"code":"L","name":"姊妹一起穿親膚條紋短版翻領上衣","colors":[{"name":"藍色","v":[["F","L02"]],"i":"6b1a1339e8826bee2b43273c"},{"name":"粉色","v":[["F","L01"]],"i":"6b1a131b1f6e801c8993185c"}],"sz":{"m":[["肩寬","55"],["胸寬","52-65"],["下擺寬","40-75"],["袖寬","21"],["袖長","47"],["袖口寬","8-16"],["全長","51"]],"g":[],"md":["Model VV 154cm/92kg 舒適","Model 亮亮 163cm/85kg 舒適","Model 邢芹 168cm/49kg 舒適"]}},{"code":"M","name":"燕麥拿鐵來一杯針織連帽背心","colors":[{"name":"黑色","v":[["F","M03"]],"i":"6b1a7e82fc063a4a1dd5216e"},{"name":"淺灰","v":[["F","M02"]],"i":"6b1a7e73f43b5a8ffc7ca362"},{"name":"杏色","v":[["F","M01"]],"i":"6b1a7e6406a96a488eca2001"}],"sz":{"m":[["肩寬","67"],["胸寬","70-83"],["下擺寬","67-80"],["袖寬","24"],["全長(不含連帽)","69"]],"g":[],"md":["Model VV 154cm/92kg 舒適","Model 亮亮 163cm/85kg 舒適","Model 邢芹 168cm/49kg 微鬆"]}},{"code":"N","name":"寒流來襲窩在沙發格紋流蘇披肩","colors":[{"name":"淺灰","v":[["F","N02"]],"i":"6b1a7bd1754bacfb6b48b87e"},{"name":"咖色","v":[["F","N01"]],"i":"6b1a7bc0d3248f449bf13678"}],"sz":{"m":[["寬度","54"],["全長","134"]],"g":[],"md":["Model VV 154cm/92kg 舒適","Model 亮亮 163cm/85kg 舒適","Model 邢芹 168cm/49kg 舒適"]}},{"code":"O","name":"冷風我不怕麂皮感立領背心","colors":[{"name":"咖色","v":[["F","O02"]],"i":"6b1a1216cb0adb000b4868cd"},{"name":"棕色","v":[["F","O01"]],"i":"6b1a12938b0f9a075ca79f60"}],"sz":{"m":[["肩寬","54"],["胸寬","66"],["下擺寬","68"],["袖寬","31"],["全長","70"]],"g":[],"md":["Model VV 154cm/92kg 舒適","Model 亮亮 163cm/85kg 舒適","Model 邢芹 168cm/49kg 微鬆"]}},{"code":"P","name":"看楓葉一片片掉落格紋立領背心","colors":[{"name":"棕色","v":[["F","P01"]],"i":"6b1a806008bbf6f736e26619"}],"sz":{"m":[["肩寬","52"],["胸寬","80"],["下擺寬","78"],["袖寬","33"],["全長","80"]],"g":[],"md":["Model VV 154cm/92kg 舒適","Model 亮亮 163cm/85kg 舒適","Model 邢芹 168cm/49kg 微鬆"]}},{"code":"Q","name":"出門不用帶包包大口袋立領外套","colors":[{"name":"黑色","v":[["F","Q04"]],"i":"6b1a10d701fbee1693a89b36"},{"name":"淺灰","v":[["F","Q03"]],"i":"6b1a10794d422e64684f4a30"},{"name":"深灰","v":[["F","Q02"]],"i":"6b1a1069a0e694e2112ef248"},{"name":"軍綠","v":[["F","Q01"]],"i":"6b1a10c2de85ddd521a3fe47"}],"sz":{"m":[["肩寬","74"],["胸寬","78"],["下擺寬","82"],["袖寬","29"],["袖長","45"],["袖口寬","12"],["全長","84"]],"g":[],"md":["Model VV 154cm/92kg 舒適","Model 亮亮 163cm/85kg 舒適","Model 邢芹 168cm/49kg 寬鬆"]}},{"code":"R","name":"穿去山上喝熱可可的毛絨立領外套","colors":[{"name":"深灰","v":[["F","R03"]],"i":"6b1a15d19ba06212eae8d913"},{"name":"軍綠","v":[["F","R02"]],"i":"6b1a15b1f3109717da45eae8"},{"name":"粉色","v":[["F","R01"]],"i":"6b1a15c001fbee2528a89a1d"}],"sz":{"m":[["胸寬","75"],["下擺寬","76"],["袖寬","40"],["袖長","77"],["袖口寬","19"],["全長","81"]],"g":[],"md":["Model VV 154cm/92kg 舒適","Model 亮亮 163cm/85kg 舒適","Model 邢芹 168cm/49kg 寬鬆"]}},{"code":"S","name":"誤闖彩色點點世界毛絨圓頂背心","colors":[{"name":"咖色","v":[["F","S02"]],"i":"6b1a7d6321fd283118fa14b1"},{"name":"紅色","v":[["F","S01"]],"i":"6b1a7d7e5ca7715eff7e3b51"}],"sz":{"m":[["肩寬","52"],["胸寬","70"],["下擺寬","70"],["袖寬","34"],["全長","72"]],"g":[],"md":["Model VV 154cm/92kg 舒適","Model 亮亮 163cm/85kg 舒適","Model 邢芹 168cm/49kg 寬鬆"]}},{"code":"U","name":"個性金屬釦環設計方頭低跟鞋","colors":[{"name":"黑色","v":[["37","U37"],["38","U38"],["39","U39"],["40","U40"],["41","U41"],["42","U42"]],"i":"6b1a78cf1176581db6e44185"}],"sz":{"m":[["筒高","6.5"],["跟高","2"]],"g":[],"md":["Model VV 154cm/92kg 穿39 舒適","Model 亮亮 163cm/85kg 穿40 舒適","Model 邢芹 168cm/49kg 穿38 舒適"]}},{"code":"V","name":"溫柔氣質蝴蝶結圓頭平底鞋","colors":[{"name":"黑色","v":[["37","V37"],["38","V38"],["39","V39"],["40","V40"],["41","V41"],["42","V42"]],"i":"6b1a7c21404875f4e0758fdb"}],"sz":{"m":[["筒高","7"],["跟高","1"]],"g":[],"md":["Model VV 154cm/92kg 穿39 舒適","Model 亮亮 163cm/85kg 穿40 舒適","Model 邢芹 168cm/49kg 穿38 舒適"]}},{"code":"W","name":"俐落感釦飾設計尖頭穆勒鞋","colors":[{"name":"黑色","v":[["37","W137"],["38","W138"],["39","W139"],["40","W140"],["41","W141"],["42","W142"]],"i":"6b1a808e82725f3dd0ad1245"},{"name":"咖色","v":[["37","W237"],["38","W238"],["39","W239"],["40","W240"],["41","W241"],["42","W242"]],"i":"6b1a807c9cfb2c51406a72c8"}],"sz":{"m":[["跟高","3.5"]],"g":[],"md":["Model VV 154cm/92kg 穿39 舒適","Model 亮亮 163cm/85kg 穿40 舒適","Model 邢芹 168cm/49kg 穿38 舒適"]}},{"code":"X","name":"慵懶極簡休閒穆勒平底鞋","colors":[{"name":"黑色","v":[["37","X37"],["38","X38"],["39","X39"],["40","X40"],["41","X41"],["42","X42"]],"i":"6b1a7caf2f4a6e1cc4ed3132"}],"sz":{"m":[["跟高","1.5"]],"g":[],"md":["Model VV 154cm/92kg 穿39 舒適","Model 亮亮 163cm/85kg 穿40 舒適","Model 邢芹 168cm/49kg 穿38 舒適"]}},{"code":"Y","name":"溫柔氣質繫帶設計圓頭瑪莉珍鞋","colors":[{"name":"黑色","v":[["37","Y37"],["38","Y38"],["39","Y39"],["40","Y40"],["41","Y41"],["42","Y42"]],"i":"6b1a77e2c69b561540ef90ba"}],"sz":{"m":[["筒高","1.5"],["跟高","1"]],"g":[],"md":["Model VV 154cm/92kg 穿39 舒適","Model 亮亮 163cm/85kg 穿40 舒適","Model 邢芹 168cm/49kg 穿38 舒適"]}},{"code":"Z","name":"小珠珠可愛綁帶圓頭平底鞋","colors":[{"name":"黑色","v":[["37","Z137"],["38","Z138"],["39","Z139"],["40","Z140"],["41","Z141"],["42","Z142"]],"i":"6b1b7afeedaf98b08f55b6b5"},{"name":"黃色","v":[["37","Z337"],["38","Z338"],["39","Z339"],["40","Z340"],["41","Z341"],["42","Z342"]],"i":"6b1b7a29b646db8e25682e89"}],"sz":{"m":[["筒高","1.5"],["跟高","1"]],"g":[],"md":["Model VV 154cm/92kg 穿39 舒適","Model 亮亮 163cm/85kg 穿40 舒適","Model 邢芹 168cm/49kg 穿38 舒適"]}},{"code":"A0","name":"韓系寬帶麂皮蝴蝶結瑪莉珍鞋","colors":[{"name":"黑色","v":[["38","A038"],["39","A037"],["40","A036"],["41","A035"],["42","A034"]],"i":"6b1a7fbb62612a592fd2533e"}],"sz":{"m":[["筒高","7.5"],["跟高","1"]],"g":[],"md":["Model VV 154cm/92kg 穿39 舒適","Model 亮亮 163cm/85kg 穿40 舒適","Model 邢芹 168cm/49kg 穿38 舒適"]}},{"code":"B0","name":"復古絨面金屬波點平底鞋","colors":[{"name":"黑色","v":[["38","B038"],["39","B039"],["40","B040"],["41","B041"],["42","B042"]],"i":"6b1a7c008044e2429ca4e7aa"}],"sz":{"m":[["筒高","7.5"],["跟高","1"]],"g":[],"md":["Model VV 154cm/92kg 穿39 舒適","Model 亮亮 163cm/85kg 穿40 舒適","Model 邢芹 168cm/49kg 穿38 舒適"]}}];
   var QTY = '+1';
 
   var ICON_COPY = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
@@ -251,6 +262,23 @@ button{font:inherit; color:inherit; cursor:pointer}
     if (text != null) n.textContent = text;
     return n;
   }
+  var MERCHANT = '5be45c428916930001f4a84d';
+  function imgUrl(id) { return 'https://shoplineimg.com/' + MERCHANT + '/' + id + '/400x.webp?source_format=jpg'; }
+  function picture(id, cls, onFail) {
+    var im = el('img', cls);
+    im.alt = '';
+    im.loading = 'lazy';
+    im.decoding = 'async';
+    var step = 0;
+    im.addEventListener('error', function () {
+      step++;
+      if (step === 1) setTimeout(function () { im.src = imgUrl(id) + '&retry=1'; }, 2000);
+      else if (step === 2) im.src = 'https://img.shoplineapp.com/media/image_clips/' + id + '/original.jpg';
+      else if (onFail) onFail();
+    });
+    im.src = imgUrl(id);
+    return im;
+  }
   function badge(code) {
     var b = el('div', 'badge' + (code.length > 1 ? ' two' : ''));
     b.appendChild(el('span', '', code));
@@ -329,10 +357,12 @@ button{font:inherit; color:inherit; cursor:pointer}
       card.type = 'button';
       card.dataset.code = item.code;
 
+      card.appendChild(picture(item.colors[0].i, 'thumb', function () { card.classList.add('noimg'); }));
+      var body = el('div', 'body');
       var head = el('div', 'head');
       head.appendChild(badge(item.code));
       head.appendChild(el('div', 'name', item.name));
-      card.appendChild(head);
+      body.appendChild(head);
 
       var chips = el('div', 'chips');
       item.colors.forEach(function (c) {
@@ -341,14 +371,15 @@ button{font:inherit; color:inherit; cursor:pointer}
         chip.appendChild(el('b', '', hasSize(item) ? (pre !== null ? pre : item.code) : c.v[0][1]));
         chips.appendChild(chip);
       });
-      card.appendChild(chips);
+      body.appendChild(chips);
 
       var foot = el('div', 'foot');
       foot.appendChild(el('span', '', hasSize(item) ? '尺碼 ' + sizeRange(item.colors[0]).replace('到', '-') : 'F'));
       var act = el('span', 'act');
       act.innerHTML = ICON_COPY + '<span>複製</span>';
       foot.appendChild(act);
-      card.appendChild(foot);
+      body.appendChild(foot);
+      card.appendChild(body);
 
       card.addEventListener('click', function () { copyItem(item, card); });
       $grid.appendChild(card);
@@ -377,6 +408,18 @@ button{font:inherit; color:inherit; cursor:pointer}
     ph.appendChild(badge(item.code));
     ph.appendChild(el('div', 'name', item.name));
     $panel.appendChild(ph);
+
+    var pics = el('div', 'pics');
+    item.colors.forEach(function (c) {
+      var a = el('a', 'pic');
+      a.href = 'https://img.shoplineapp.com/media/image_clips/' + c.i + '/original.jpg';
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.appendChild(picture(c.i, '', function () { if (a.parentNode) a.parentNode.removeChild(a); }));
+      a.appendChild(document.createTextNode(c.name));
+      pics.appendChild(a);
+    });
+    $panel.appendChild(pics);
 
     $panel.appendChild(el('pre', 'pre', textOf(item)));
 
